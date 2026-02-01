@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitality-Portal | SDG 3 Mission Suite</title>
+    <style>
+        :root {
+            /* Theme: Health, Heartbeat & Medical Care */
+            --pulse-red: #d32f2f;      /* Emergency Red */
+            --heart-pink: #ef5350;     /* Vitality Pink */
+            --heal-green: #43a047;     /* Wellness Green */
+            --clinical-white: #fafafa; /* Clean Background */
+            --sterile-blue: #e3f2fd;   /* Medical Tint */
+            --glass: rgba(255, 255, 255, 0.96);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(180deg, #ffebee 0%, #ffcdd2 100%);
+            margin: 0;
+            color: #37474f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--glass);
+            box-shadow: 0 0 50px rgba(211, 47, 47, 0.15);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--pulse-red), var(--heart-pink));
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        header h1 { margin: 0; font-size: 2.5rem; letter-spacing: 3px; text-transform: uppercase; }
+        header p { margin-top: 10px; font-weight: 400; opacity: 0.95; }
+
+        .tab-nav {
+            display: flex;
+            background: #fff;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--sterile-blue);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--pulse-red);
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--pulse-red);
+            border-bottom: 4px solid var(--heal-green);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .section-title {
+            border-left: 8px solid var(--heal-green);
+            padding-left: 20px;
+            margin: 40px 0 20px 0;
+            color: var(--pulse-red);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--sterile-blue);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .stat-highlight {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--heart-pink);
+            display: block;
+        }
+
+        /* AI Section */
+        #chat-box {
+            height: 400px; overflow-y: auto; background: #fffde7; /* Slight warm tint */
+            padding: 20px; border-radius: 20px; border: 1px solid #ffebee;
+            display: flex; flex-direction: column; gap: 15px;
+        }
+        .msg { padding: 12px 18px; border-radius: 18px; font-size: 0.95rem; max-width: 80%; line-height: 1.5; }
+        .ai-msg { background: white; align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid #ffcdd2; }
+        .user-msg { background: var(--heart-pink); color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        
+        .input-group { display: flex; gap: 10px; margin-top: 20px; }
+        input { flex: 1; padding: 15px; border: 2px solid var(--sterile-blue); border-radius: 12px; outline: none; }
+        .exec-btn { background: var(--pulse-red); color: white; border: none; padding: 0 25px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+        
+        /* Quiz */
+        .quiz-option {
+            display: block; width: 100%; padding: 15px; margin: 10px 0;
+            border: 1px solid #ddd; border-radius: 10px; background: white; cursor: pointer; text-align: left; transition: 0.2s;
+        }
+        .quiz-option:hover { background: var(--sterile-blue); border-color: var(--heal-green); }
+
+        @media (max-width: 600px) { .tab-content { padding: 20px; } header h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>VITALITY·PORTAL</h1>
+        <p>SDG 3 Digital Well-being Hub</p>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'lesson')">KNOWLEDGE</button>
+        <button class="tab-btn" onclick="openTab(event, 'quiz')">QUIZ</button>
+        <button class="tab-btn" onclick="openTab(event, 'ai')">AI EXPERT</button>
+    </nav>
+
+    <div id="lesson" class="tab-content active">
+        <h2 class="section-title">Global Pulse Check</h2>
+        <p>Ensuring healthy lives for all ages is critical. While we are living longer, preventable diseases still threaten millions.</p>
+        
+        <div class="grid-3">
+            <div class="card"><span class="stat-highlight">400M</span>People lack access to essential health services.</div>
+            <div class="card"><span class="stat-highlight">41M</span>Lives lost yearly to Non-Communicable Diseases.</div>
+            <div class="card"><span class="stat-highlight">1 in 4</span>People will face a mental health issue in their life.</div>
+        </div>
+
+        
+
+        <h2 class="section-title">The Silent Epidemic: Mental Health</h2>
+        <div class="card" style="background: #e8f5e9;">
+            <p><strong>It's okay not to be okay.</strong> Mental health is just as important as physical health. Stress and anxiety are rising globally.</p>
+            <table style="width:100%; border-collapse: collapse; margin-top: 15px;">
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+                    <td style="padding: 8px 0;">🧠 Anxiety & Depression</td>
+                    <td style="text-align:right;"><strong>Cost global economy $1 Trillion/year</strong></td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+                    <td style="padding: 8px 0;">🏃 Exercise</td>
+                    <td style="text-align:right;"><strong>Reduces depression risk by 26%</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <h2 class="section-title">Hong Kong: A Longevity Hub</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h4>World Leaders</h4>
+                <p>HK consistently ranks #1 globally for life expectancy (avg 85+ years) due to accessible public healthcare.</p>
+            </div>
+            <div class="card">
+                <h4>The Challenge</h4>
+                <p>An aging population means we need more "Gerontotech" (tech for elderly) to support our seniors.</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <div id="quiz" class="tab-content">
+        <div class="card">
+            <h3 id="quiz-question" style="text-align:center;">Checking Vitals...</h3>
+            <div id="quiz-options"></div>
+            <div id="quiz-score-area" style="display:none; text-align: center;">
+                <h4>Diagnosis Complete</h4>
+                <p id="final-score" style="font-size: 1.5rem; color: var(--pulse-red); font-weight:bold;"></p>
+                <button class="exec-btn" style="padding:15px" onclick="location.reload()">RE-CHECK VITALS</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ai" class="tab-content">
+        <div id="chat-box">
+            <div class="msg ai-msg">System Stable. I am Vital-Bot. Ask me about mental health or disease prevention.</div>
+        </div>
+        <div class="input-group">
+            <input type="text" id="user-input" placeholder="Ask the Health AI...">
+            <button id="send-btn" class="exec-btn" onclick="handleAsk()">EXECUTE</button>
+        </div>
+        <div id="status-text" style="text-align: center; font-size: 0.8rem; margin-top: 10px; color: #666;">
+            Status: <span style="color:green; font-weight:bold;">STABLE</span>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 40px; color: #78909c; font-size: 0.8rem;">
+        &copy; 2025-2026 Alchemi | Junior Achievement HK Company Programme
+    </footer>
+</div>
+
+<script>
+    // --- TAB SYSTEM ---
+    function openTab(evt, tabName) {
+        let i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) tabcontent[i].classList.remove("active");
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) tablinks[i].classList.remove("active");
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+        window.scrollTo(0, 0);
+    }
+
+    // --- AI LOGIC (COHERE V2) ---
+    const API_KEY = "7fpoD6klpY1xHOpaOwZoC7kfGVlQqBbv4w7PQJam"; 
+    let isCooldown = false;
+
+    // Trigger on Enter Key
+    document.getElementById('user-input').addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+            event.preventDefault(); 
+            handleAsk();
+        }
+    });
+
+    async function handleAsk() {
+        if (isCooldown) return;
+
+        const input = document.getElementById('user-input');
+        const btn = document.getElementById('send-btn');
+        const displayWindow = document.getElementById('chat-box');
+        const status = document.getElementById('status-text');
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        // UI Update
+        displayWindow.innerHTML += `<div class="msg user-msg">${text}</div>`;
+        input.value = "";
+        btn.disabled = true;
+        isCooldown = true;
+        status.innerHTML = "Status: <span style='color:orange;'>ANALYZING SYMPTOMS...</span>";
+        displayWindow.scrollTop = displayWindow.scrollHeight;
+
+        try {
+            const response = await fetch("https://api.cohere.com/v2/chat", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${API_KEY}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    model: "command-r7b-12-2024",
+                    messages: [{ role: "user", content: `You are an SDG 3 Health expert. Briefly answer in 1-2 sentences: ${text}` }]
+                })
+            });
+
+            const data = await response.json();
+            if (data.message && data.message.content) {
+                const aiReply = data.message.content[0].text;
+                displayWindow.innerHTML += `<div class="msg ai-msg">${aiReply}</div>`;
+            } else {
+                throw new Error("Limit Reached");
+            }
+        } catch (e) {
+            displayWindow.innerHTML += `<div class="msg ai-msg" style="color:red;">⚠️ System Error. Check API Quota.</div>`;
+        }
+
+        // Cooldown Timer
+        let timeLeft = 5;
+        const timer = setInterval(() => {
+            status.innerHTML = `Status: <span style="color:red;">RECHARGING (${timeLeft}s)</span>`;
+            timeLeft--;
+            if (timeLeft < 0) {
+                clearInterval(timer);
+                isCooldown = false;
+                btn.disabled = false;
+                status.innerHTML = "Status: <span style='color:green;'>STABLE</span>";
+            }
+        }, 1000);
+        displayWindow.scrollTop = displayWindow.scrollHeight;
+    }
+
+    // --- QUIZ LOGIC (SDG 3 THEMED) ---
+    const quizData = [
+        { q: "Which city has the highest average life expectancy in the world?", o: ["New York", "Hong Kong", "London"], a: 1 },
+        { q: "What does 'NCD' stand for in healthcare?", o: ["Non-Communicable Disease", "New Cure Discovery", "No Cure Disease"], a: 0 },
+        { q: "What is a major factor in improving mental health?", o: ["Staying indoors", "Regular Exercise", "Eating sugar"], a: 1 }
+    ];
+    let qIdx = 0; let score = 0;
+
+    function loadQuestion() {
+        if (qIdx >= quizData.length) {
+            document.getElementById("quiz-question").style.display = "none";
+            document.getElementById("quiz-options").style.display = "none";
+            const scoreArea = document.getElementById("quiz-score-area");
+            scoreArea.style.display = "block";
+            document.getElementById("final-score").innerText = `Score: ${score} / ${quizData.length}`;
+            return;
+        }
+        const data = quizData[qIdx];
+        document.getElementById("quiz-question").innerText = data.q;
+        const optsDiv = document.getElementById("quiz-options");
+        optsDiv.innerHTML = "";
+        data.o.forEach((opt, i) => {
+            const b = document.createElement("button");
+            b.className = "quiz-option"; b.innerText = opt;
+            b.onclick = () => {
+                const btns = document.getElementsByClassName("quiz-option");
+                for (let btn of btns) btn.disabled = true;
+                if(i === data.a) { b.style.background = "#c8e6c9"; score++; } /* Green success */
+                else { b.style.background = "#ffcdd2"; } /* Red fail */
+                setTimeout(() => { qIdx++; loadQuestion(); }, 1200);
+            };
+            optsDiv.appendChild(b);
+        });
+    }
+    loadQuestion();
+</script>
+
+</body>
+</html>
